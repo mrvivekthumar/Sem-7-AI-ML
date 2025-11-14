@@ -1,0 +1,19 @@
+# ================================
+# Frontend Dockerfile (development)
+# ================================
+FROM node:20-alpine
+
+WORKDIR /frontend
+
+# Install dependencies first (cache efficient)
+COPY ./frontend/package*.json ./
+RUN npm install
+
+# Copy frontend source
+COPY ./frontend ./
+
+# Expose dev server port
+EXPOSE 5173
+
+# Run vite/CRA dev server with hot reload
+CMD ["npm", "run", "start", "--", "--host"]
